@@ -20,16 +20,6 @@ const RESUME = [
   { chatId: "seed-job", icon: FileText, title: "Cloud technology consultant", pill: "Analyze a job", next: "Approve 3 suggested skill edits" },
 ];
 
-/** Prototype-only: `#/?cards=1..4&resume=0..3` previews how Home looks when a client has fewer features or no open work. */
-function previewCounts() {
-  const q = new URLSearchParams(window.location.hash.split("?")[1] ?? "");
-  const n = (k: string, max: number, def: number) => {
-    const v = Number(q.get(k));
-    return q.has(k) && Number.isFinite(v) ? Math.max(0, Math.min(max, Math.round(v))) : def;
-  };
-  return { cards: Math.max(1, n("cards", 4, 4)), resume: n("resume", 3, 3) };
-}
-
 function greeting() {
   const h = new Date().getHours();
   return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
@@ -43,10 +33,9 @@ export function Home() {
   const ta = useRef<HTMLTextAreaElement>(null);
   useEffect(() => { ta.current?.focus(); }, []);
 
-  const counts = previewCounts();
-  const examples = EXAMPLES.slice(0, counts.cards);
+  // Main prototype: always the four starting points, and one piece of work to resume (the most recent still open).
   const live = new Set(state.chats.filter((c) => !c.deleted && !c.archived).map((c) => c.id));
-  const resume = RESUME.filter((r) => live.has(r.chatId)).slice(0, counts.resume);
+  const resume = RESUME.filter((r) => live.has(r.chatId)).slice(0, 1);
 
   const submit = (value: string) => {
     const v = value.trim();
@@ -99,12 +88,12 @@ export function Home() {
 
         <section className="panel">
           <h2 className="label">Get started</h2>
-          <div className="examples" data-count={examples.length}>
-            {examples.map((x) => (
+          <div className="examples">
+            {EXAMPLES.map((x) => (
               <button key={x.title} className="example" onClick={() => api.startChat(x.kind, x.prompt)}>
                 <span className="example-ico"><x.icon size={16} strokeWidth={1.5} /></span>
                 <span className="example-text"><strong>{x.title}</strong><span>{x.sub}</span></span>
-                <span className="example-go">{examples.length === 1 && <em>Start</em>}<ArrowRight size={16} strokeWidth={1.5} /></span>
+                <span className="example-go"><ArrowRight size={16} strokeWidth={1.5} /></span>
               </button>
             ))}
           </div>

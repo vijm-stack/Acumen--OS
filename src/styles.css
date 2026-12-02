@@ -510,18 +510,6 @@ kbd { font: inherit; }
 .act.icon { padding: 6px 8px; }
 @supports (corner-shape: squircle) { .confirm, .codeblock, .cite-pop, .suggest button, .confirm-ico, .ttrigger { corner-shape: squircle; } }
 
-/* ---------- Get started: 1 to 4 cards ---------- */
-.examples[data-count="3"] { grid-template-columns: repeat(3, 1fr); }
-.examples[data-count="3"] .example-text span { white-space: normal; }
-.examples[data-count="1"] { grid-template-columns: 1fr; }
-.examples[data-count="1"] .example { min-height: 76px; padding: 16px 16px 16px 18px; gap: 14px; }
-.examples[data-count="1"] .example-ico { width: 40px; height: 40px; border-radius: 13px; }
-.examples[data-count="1"] .example-text strong { font-size: 14px; }
-.examples[data-count="1"] .example-text span { font-size: 12.5px; }
-.examples[data-count="1"] .example-go { width: auto; height: 34px; padding: 0 12px 0 14px; gap: 6px; border-radius: 99px; display: inline-flex; color: var(--chip-text); background: var(--chip-bg); }
-.examples[data-count="1"] .example-go::before { border-radius: 99px; }
-.example-go em { font-style: normal; font-size: 13px; font-weight: 500; }
-
 /* ---------- Pick up where you left off: stacked ---------- */
 .resume-list { margin-top: 11px; display: flex; flex-direction: column; gap: 8px; }
 .resume-list .resume { margin-top: 0; }
@@ -548,13 +536,8 @@ kbd { font: inherit; }
   .decision dl > div { grid-template-columns: 1fr; gap: 2px; }
 }
 
-@media (max-width: 860px) {
-  .examples[data-count="3"] { grid-template-columns: 1fr; }
-}
-/* short screens: keep Home from scrolling more than it has to */
-@media (max-height: 780px) {
-  .home-col { padding-top: 72px; }
-  .panel { margin-top: 22px; }
-  .composer-hero { margin-top: 20px; min-height: 132px; }
-  .disclaimer { margin-top: 20px; }
+/* The 2x2 grid drops to one column when the cards get very little room. */
+.panel { container-type: inline-size; }
+@container (max-width: 480px) {
+  .examples { grid-template-columns: 1fr; }
 }
