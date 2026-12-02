@@ -79,7 +79,7 @@ function marketExtras(f: Filters): Partial<Msg> {
   };
 }
 
-const SEED_MARKET: Filters = { role: "Cloud Technology Consultant", location: "United States", seniority: "Senior and above", range: "12 months" };
+export const SEED_MARKET: Filters = { role: "Cloud Technology Consultant", location: "United States", seniority: "Senior and above", range: "12 months" };
 
 const SEED_CHATS: Chat[] = [
   {
