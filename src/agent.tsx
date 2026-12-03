@@ -72,12 +72,10 @@ const WORK_LABEL: Record<WorkKind, string> = {
 };
 export const WORK_MS = (k: WorkKind) => (k === "reply" ? 1200 : 2200);
 
-/** One quiet line while the agent works. No steps, no reasoning. */
+/** One quiet line while the agent works. Text only, no spinner or steps. */
 export function Working({ kind }: { kind: WorkKind }) {
   return (
-    <div className="trace" role="status" aria-live="polite">
-      <Line running icon={<Spinner />} title={WORK_LABEL[kind]} />
-    </div>
+    <p className="working-text shimmer" role="status" aria-live="polite">{WORK_LABEL[kind]}</p>
   );
 }
 

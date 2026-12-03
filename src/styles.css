@@ -85,7 +85,7 @@ kbd { font: inherit; }
 
 /* ---------- sidebar ---------- */
 .sidebar { width: 248px; overflow: hidden; display: flex; flex-direction: column; gap: 32px; padding: 12px 14px; height: 100%; color: var(--side-2);
-  background: linear-gradient(54deg, #02142f 45%, #072248 67%, #062044 79%, #051e41 88%, #041a3a 106%); transition: opacity 0.2s; }
+  background: linear-gradient(180deg, #021229 0%, #051429 100%); transition: opacity 0.2s; }
 .app.collapsed .sidebar { opacity: 0; pointer-events: none; }
 .brand { display: block; align-self: center; border-radius: 6px; }
 .brand img { display: block; }
@@ -242,7 +242,7 @@ kbd { font: inherit; }
 .row.user { flex-direction: row; justify-content: flex-end; align-items: center; gap: 8px; }
 .bubble { max-width: 80%; padding: 14px 22px; border-radius: 24px; background: #eceff3; color: var(--heading); font-size: 15px; line-height: 24px; }
 .agent-tag { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted-2); }
-.agent-avatar { display: grid; place-items: center; border-radius: 7px; background: var(--chip-bg); flex: none; }
+.agent-avatar { display: grid; place-items: center; flex: none; }
 .agent-text { font-size: 15px; line-height: 26px; color: var(--text); }
 .agent-text strong { font-weight: 600; color: var(--navy); }
 .row.flash .bubble, .row.flash .agent-text { animation: flash 1.4s ease; }
@@ -474,6 +474,8 @@ kbd { font: inherit; }
 .thought { font-size: 13.5px; line-height: 22px; color: var(--muted-2); padding: 2px 0 4px; }
 .shimmer { background: linear-gradient(90deg, var(--muted-2) 30%, #b9c3d1 50%, var(--muted-2) 70%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 1.6s linear infinite; }
 @keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.working-text { margin: 0; font-size: 15px; line-height: 26px; }
+.working-text.shimmer { background-image: linear-gradient(90deg, var(--muted) 35%, var(--heading) 50%, var(--muted) 65%); background-size: 180% 100%; animation-duration: 1.8s; }
 .ring.sm { animation-duration: 0.9s; }
 .codeblock { margin: 6px 0; padding: 10px 12px; border-radius: 14px; background: var(--tile); display: flex; flex-direction: column; gap: 4px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; }
 .codeblock em { font-style: normal; font-family: "Inter Variable", Inter, sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.3px; color: var(--muted); margin-bottom: 2px; }

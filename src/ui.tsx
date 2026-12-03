@@ -4,13 +4,10 @@ import type { Status } from "./store";
 export const asset = (p: string) => `${import.meta.env.BASE_URL}assets/${p}`;
 
 /** Acumen "A" mark used as the agent avatar in chat. */
-export function AgentAvatar({ size = 22 }: { size?: number }) {
+export function AgentAvatar({ size = 16 }: { size?: number }) {
   return (
     <span className="agent-avatar" style={{ width: size, height: size }} aria-hidden>
-      <svg viewBox="0 0 24 24" width={size * 0.64} height={size * 0.64}>
-        <path d="M12 3.2 19.4 20.8h-3.1l-1.5-3.8H9.2l-1.5 3.8H4.6L12 3.2Zm-2 11.1h4l-2-5.1-2 5.1Z" fill="#1f4a8f" />
-        <rect x="8.6" y="16.2" width="6.8" height="1.8" rx="0.9" fill="#ef7926" />
-      </svg>
+      <img src={asset("agent-a.png")} alt="" style={{ height: size, width: "auto" }} />
     </span>
   );
 }
