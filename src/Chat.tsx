@@ -6,7 +6,7 @@ import {
 import { go } from "./router";
 import { useApp, type Chat, type Msg } from "./store";
 import { AgentAvatar, useAutoScroll, useClickOutside } from "./ui";
-import { Cite, Confirmation, Plan, Reasoning, Sources, Suggestions, Task, Tool, Working } from "./agent";
+import { Cite, Confirmation, Suggestions, Working } from "./agent";
 
 /* ---------- text ---------- */
 
@@ -159,15 +159,10 @@ function Row({ chat, msg, last, decision, onSettle, onChip, onSuggest, onStart }
   return (
     <div className={`row agent ${last ? "is-last" : ""}`} id={`msg-${msg.id}`}>
       <div className="agent-tag"><AgentAvatar /><span>Acumen agent</span></div>
-      {msg.thought && <Reasoning p={msg.thought} />}
-      {msg.task && <Task p={msg.task} />}
       <p className="agent-text"><Streamed segs={msg.segs} fresh={!!msg.fresh} onDone={onSettle} /></p>
       {done && msg.market && <MarketCards f={msg.market} />}
       {done && msg.market && decision && <Decision f={msg.market} onStart={onStart} />}
-      {done && msg.plan && <Plan p={msg.plan} />}
-      {done && msg.tool && <Tool p={msg.tool} />}
       {done && msg.confirm && <Confirmation p={msg.confirm} onAnswer={(ok) => void api.confirm(chat.id, msg.id, ok)} />}
-      {done && msg.sources && <Sources items={msg.sources} />}
       {done && last && msg.suggest && !chat.typing && <Suggestions items={msg.suggest} onPick={onSuggest} />}
       {done && (
         <div className="actions">

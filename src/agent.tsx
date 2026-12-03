@@ -64,43 +64,19 @@ export function Collapse({ icon, title, desc, defaultOpen = false, running, chil
 
 /* ---------- live work (what the agent is doing right now) ---------- */
 
-const WORK: Record<WorkKind, { title: string; steps: { doing: string; did: string }[] }> = {
-  market: {
-    title: "Analyzing the market",
-    steps: [
-      { doing: "Searching job postings", did: "Searched job postings" },
-      { doing: "Reading posted pay", did: "Read posted pay" },
-      { doing: "Comparing talent supply", did: "Compared talent supply" },
-      { doing: "Ranking employers", did: "Ranked employers" },
-    ],
-  },
-  reply: { title: "Thinking", steps: [{ doing: "Reading your message", did: "Read your message" }] },
-  ask: { title: "Preparing a plan", steps: [{ doing: "Reading your request", did: "Read your request" }, { doing: "Checking the rate catalog", did: "Checked the rate catalog" }] },
-  draft: {
-    title: "Drafting the requisition",
-    steps: [
-      { doing: "Looking up rates", did: "Looked up rates" },
-      { doing: "Checking similar requisitions", did: "Checked similar requisitions" },
-      { doing: "Filling in the requisition", did: "Filled in the requisition" },
-    ],
-  },
+const WORK_LABEL: Record<WorkKind, string> = {
+  market: "Preparing your market view",
+  reply: "Working on it",
+  ask: "Working on it",
+  draft: "Preparing your draft",
 };
-export const WORK_MS = (k: WorkKind) => 700 * WORK[k].steps.length + 500;
+export const WORK_MS = (k: WorkKind) => (k === "reply" ? 1200 : 2200);
 
+/** One quiet line while the agent works. No steps, no reasoning. */
 export function Working({ kind }: { kind: WorkKind }) {
-  const w = WORK[kind];
-  const [n, setN] = useState(1);
-  useEffect(() => {
-    const id = window.setInterval(() => setN((c) => Math.min(c + 1, w.steps.length)), 700);
-    return () => window.clearInterval(id);
-  }, [w.steps.length]);
   return (
     <div className="trace" role="status" aria-live="polite">
-      <Collapse defaultOpen running icon={<Spinner />} title={w.title}>
-        {w.steps.slice(0, n).map((s, i) => (
-          <Line key={s.doing} running={i === n - 1} icon={<StateIcon s={i === n - 1 ? "running" : "done"} />} title={i === n - 1 ? s.doing : s.did} />
-        ))}
-      </Collapse>
+      <Line running icon={<Spinner />} title={WORK_LABEL[kind]} />
     </div>
   );
 }
