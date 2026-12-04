@@ -324,7 +324,7 @@ export function ChatView({ id }: { id: string }) {
           <div className={`ready ${chat.analysisReady ? "" : "working"}`} role="status">
             <span className="ready-ok">{chat.analysisReady ? <Check size={13} strokeWidth={2.6} /> : <span className="ready-spin" />}</span>
             <span className="ready-text">
-              <b>{chat.analysisReady ? "Your full analysis is ready" : "Preparing your full analysis"}</b>
+              <b className={chat.analysisReady ? "" : "shimmer"}>{chat.analysisReady ? "Your full analysis is ready" : "Preparing your full analysis"}</b>
               <em>{chat.analysisReady ? "6 sections covered · opens beside this chat" : "This usually takes a few seconds"}</em>
             </span>
             <button className="ready-btn" disabled={!chat.analysisReady} onClick={() => setDrawer(chat.filters)}>Open full analysis {chat.analysisReady && <ArrowRight size={13} strokeWidth={1.8} />}</button>

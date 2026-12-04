@@ -29,4 +29,4 @@ Not mapped (inline markup, no named component). Match these by class name:
 ## Source of truth per component
 
 - Filter dropdown (`FilterPopover`, `.filter-pop`): **code is the source of truth.** Figma `FilterBar / Open` (271:69) is built from it: 420px card, ROLE / LOCATION selects, SENIORITY / TIME RANGE chips, Reset and Update analysis footer. Change code first, then update Figma.
-- Full analysis bar (`.ready`): **Figma is the source of truth** (Analysis status bar 264:39).
+- Full analysis bar (`.ready`): redesigned in code (soft rounded card, blue ring loader, shimmer title, skeleton button, blue gradient Open button). Figma Analysis status bar (264:39) mirrors it. Change code first, then update Figma.
