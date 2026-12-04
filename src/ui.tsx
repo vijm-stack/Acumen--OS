@@ -3,10 +3,10 @@ import type { Status } from "./store";
 
 export const asset = (p: string) => `${import.meta.env.BASE_URL}assets/${p}`;
 
-/** Acumen "A" mark used as the agent avatar in chat. */
-export function AgentAvatar({ size = 16 }: { size?: number }) {
+/** Acumen "A" mark used as the agent avatar in chat. Breathes gently while the agent is working, then settles. */
+export function AgentAvatar({ size = 16, loading = false }: { size?: number; loading?: boolean }) {
   return (
-    <span className="agent-avatar" style={{ width: size, height: size }} aria-hidden>
+    <span className={`agent-avatar${loading ? " is-loading" : ""}`} style={{ width: size, height: size }} aria-hidden>
       <img src={asset("agent-a.png")} alt="" style={{ height: size, width: "auto" }} />
     </span>
   );

@@ -1,17 +1,17 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowDown, ArrowRight, ArrowUp, Check, ChevronDown, ChevronRight, Copy, Paperclip, RefreshCw, SlidersHorizontal, Target, ThumbsDown, ThumbsUp, X } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, Check, ChevronDown, Copy, Paperclip, RefreshCw, SlidersHorizontal, Target, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import {
   LOCATIONS, RANGES, ROLES, SENIORITIES, SUPPLY_LABELS, computeMarket, fmtMoney, sameFilters, type Filters, type Seg,
 } from "./data";
 import { go } from "./router";
 import { useApp, type Chat, type Msg } from "./store";
 import { AgentAvatar, useAutoScroll, useClickOutside } from "./ui";
-import { Cite, Confirmation, Suggestions, Working } from "./agent";
+import { Confirmation, Suggestions, Working } from "./agent";
 
 /* ---------- text ---------- */
 
 function Segs({ segs }: { segs: Seg[] }) {
-  return <>{segs.map((s, i) => (s.cite ? <Cite key={i} n={s.cite} /> : s.b ? <strong key={i}>{s.t}</strong> : <span key={i}>{s.t}</span>))}</>;
+  return <>{segs.map((s, i) => (s.cite ? null : s.b ? <strong key={i}>{s.t}</strong> : <span key={i}>{s.t}</span>))}</>;
 }
 
 /** Reveals words progressively while a message is "fresh", then reports done. */
@@ -35,18 +35,17 @@ function Streamed({ segs, fresh, onDone }: { segs: Seg[]; fresh: boolean; onDone
     }, 26);
     return () => window.clearInterval(id);
   }, [fresh, words.length]);
-  return <>{words.slice(0, n).map((x, i) => (x.cite ? <Cite key={i} n={x.cite} /> : x.b ? <strong key={i}>{x.w}</strong> : <span key={i}>{x.w}</span>))}</>;
+  return <>{words.slice(0, n).map((x, i) => (x.cite ? null : x.b ? <strong key={i}>{x.w}</strong> : <span key={i}>{x.w}</span>))}</>;
 }
 
 /* ---------- result cards ---------- */
 
-function Card({ title, chip, headline, children, foot }: { title: string; chip: string; headline: string; children: ReactNode; foot?: string }) {
+function Card({ title, chip, headline, children }: { title: string; chip: string; headline: string; children: ReactNode }) {
   return (
     <article className="rcard">
       <header><span>{title}</span><em className="chip">{chip}</em></header>
       <h4>{headline}</h4>
       <div className="rcard-body">{children}</div>
-      {foot && <button className="rcard-foot" onClick={(e) => e.preventDefault()}><span>{foot}</span><ChevronRight size={12} strokeWidth={1.5} /></button>}
     </article>
   );
 }
@@ -59,14 +58,14 @@ function MarketCards({ f }: { f: Filters }) {
   return (
     <div className="results">
       <Card title="Demand" chip={`${m.trend === "Rising" ? "↗" : m.trend === "Cooling" ? "↘" : "→"} ${m.trend}`}
-        headline={`Hiring is ${m.yoy >= 0 ? "up" : "down"} ${Math.abs(m.yoy)}% year on year`} foot={`Based on ${m.postings.toLocaleString("en-US")} job postings`}>
+        headline={`Hiring is ${m.yoy >= 0 ? "up" : "down"} ${Math.abs(m.yoy)}% year on year`}>
         <div className="big"><b>{m.postings.toLocaleString("en-US")}</b><span>postings, last {m.months} months</span></div>
         <div className="last-month">{m.lastMonth} in {m.endLabel}</div>
         <div className="bars">{m.bars.map((h, i) => <i key={i} className={i === m.bars.length - 1 ? "hot" : ""} style={{ height: `${Math.round(h * 46)}px`, animationDelay: `${i * 35}ms` }} />)}</div>
         <div className="axis"><span>{m.startLabel}</span><span>{m.endLabel}</span></div>
       </Card>
 
-      <Card title="Pay" chip={`Median ${fmtMoney(m.median)}`} headline={`Most roles pay ${fmtMoney(m.p25)} to ${fmtMoney(m.p75)}`} foot={`Based on ${m.withPay} postings that list pay`}>
+      <Card title="Pay" chip={`Median ${fmtMoney(m.median)}`} headline={`Most roles pay ${fmtMoney(m.p25)} to ${fmtMoney(m.p75)}`}>
         <div className="big"><b>{fmtMoney(m.median)}</b><span>typical base pay</span></div>
         <div className="range"><i style={{ left: "18%", width: "64%" }} /><u style={{ left: `calc(${pos * 100}% - 11px)` }} /></div>
         <div className="range-lbl"><span>{fmtMoney(m.p25)}</span><em>middle 50%</em><span>{fmtMoney(m.p75)}</span></div>
@@ -121,7 +120,7 @@ function Decision({ f, onStart }: { f: Filters; onStart: (f: Filters) => void })
     <section className="decision" aria-label="Recommendation">
       <header>
         <span className="decision-ico"><Target size={17} strokeWidth={1.75} /></span>
-        <div><h4>What this means for your requisition</h4><p>Recommendation from {m.postings.toLocaleString("en-US")} postings, {m.withPay} with pay</p></div>
+        <div><h4>What this means for your requisition</h4><p>Based on current market conditions for this role</p></div>
       </header>
       <dl>
         {rows.map((r) => (
@@ -298,6 +297,7 @@ export function ChatView({ id }: { id: string }) {
     void api.send(chat.id, v);
   };
 
+  const showBar = !!(chat.filters && (chat.analysisReady || chat.typing || chat.updating || chat.messages.some((m) => m.market)));
   return (
     <div className="chat">
       <div className="chat-scroll" ref={scroll} onScroll={(e) => { const el = e.currentTarget; setAway(el.scrollHeight - el.scrollTop - el.clientHeight > 120); }}>
@@ -311,7 +311,7 @@ export function ChatView({ id }: { id: string }) {
           ))}
           {chat.typing && (
             <div className="row agent">
-              <div className="agent-tag"><AgentAvatar /><span>Acumen agent</span></div>
+              <div className="agent-tag"><AgentAvatar loading /><span>Acumen agent</span></div>
               <Working key={chat.messages.length} kind={chat.work ?? "reply"} />
             </div>
           )}
@@ -320,15 +320,17 @@ export function ChatView({ id }: { id: string }) {
 
       <div className="dock">
         {away && <button className="jump" aria-label="Scroll to latest" onClick={jumpDown}><ArrowDown size={15} strokeWidth={2} /></button>}
-        {chat.analysisReady && chat.filters && (
-          <div className="ready" role="status">
-            <span className="ready-ok"><Check size={14} strokeWidth={2.6} /></span>
-            <span className="ready-text"><b>Full analysis ready</b> <em>· 6 sections</em></span>
-            <button className="ready-btn" onClick={() => setDrawer(chat.filters)}>View full analysis <ArrowRight size={13} strokeWidth={1.8} /></button>
-            <span className="ready-bar"><i /></span>
+        {showBar && (
+          <div className={`ready ${chat.analysisReady ? "" : "working"}`} role="status">
+            <span className="ready-ok">{chat.analysisReady ? <Check size={13} strokeWidth={2.6} /> : <span className="ready-spin" />}</span>
+            <span className="ready-text">
+              <b>{chat.analysisReady ? "Your full analysis is ready" : "Preparing your full analysis"}</b>
+              <em>{chat.analysisReady ? "6 sections covered · opens beside this chat" : "This usually takes a few seconds"}</em>
+            </span>
+            <button className="ready-btn" disabled={!chat.analysisReady} onClick={() => setDrawer(chat.filters)}>Open full analysis {chat.analysisReady && <ArrowRight size={13} strokeWidth={1.8} />}</button>
           </div>
         )}
-        <form className={`followup ${chat.analysisReady ? "attached" : ""}`} onSubmit={submit}>
+        <form className={`followup ${showBar ? "attached" : ""}`} onSubmit={submit}>
           <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Ask a follow-up" aria-label="Ask a follow-up" />
           <button type="button" className="icon-btn round" data-ico="clip" aria-label="Attach a file" onClick={() => api.toast("Attachments aren’t part of this prototype", { tone: "info" })}><Paperclip size={17} strokeWidth={1.5} /></button>
           <button className="send lg" aria-label="Send" disabled={!text.trim() || busy}><ArrowUp size={20} strokeWidth={2} /></button>

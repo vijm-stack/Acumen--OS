@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import {
   Brain, Building2, Calculator, Check, ChevronRight, Circle, CircleAlert, CircleCheck, ClipboardList, Database, FileText, Globe,
-  Route, Scale, Search, ShieldCheck, Sparkles, Wrench, X,
+  Route, Scale, Search, ShieldCheck, Wrench, X,
 } from "lucide-react";
 import type {
   ConfirmPart, IconKey, PlanPart, SourcePart, StepState, TaskPart, ThoughtPart, ToolPart, WorkKind,
@@ -167,7 +167,7 @@ export function Suggestions({ items, onPick }: { items: string[]; onPick: (t: st
   return (
     <div className="suggest" role="group" aria-label="Suggested follow-ups">
       {items.map((t, i) => (
-        <button key={t} style={{ animationDelay: `${i * 70}ms` }} onClick={() => onPick(t)}><Sparkles size={13} strokeWidth={1.75} />{t}</button>
+        <button key={t} style={{ animationDelay: `${i * 70}ms` }} onClick={() => onPick(t)}>{t}</button>
       ))}
     </div>
   );
