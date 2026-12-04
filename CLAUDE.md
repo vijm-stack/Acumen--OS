@@ -30,3 +30,4 @@ Not mapped (inline markup, no named component). Match these by class name:
 
 - Filter dropdown (`FilterPopover`, `.filter-pop`): **code is the source of truth.** Figma `FilterBar / Open` (271:69) is built from it: 420px card, ROLE / LOCATION selects, SENIORITY / TIME RANGE chips, Reset and Update analysis footer. Change code first, then update Figma.
 - Full analysis bar (`.ready`): redesigned in code (soft rounded card, blue ring loader, shimmer title, skeleton button, blue gradient Open button). Figma Analysis status bar (264:39) mirrors it. Change code first, then update Figma.
+- Sidebar background (`.sidebar`): **LOCKED. Do not change in code or Figma.** `linear-gradient(180deg, #051429 0%, #021229 100%)`, top `#051429` to bottom `#021229`, taken from Figma node 285:3665. The Figma `Sidebar` master (166:255) and every Sidebar instance must use exactly this. Never override the fill on a Sidebar instance.

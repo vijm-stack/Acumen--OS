@@ -85,7 +85,7 @@ kbd { font: inherit; }
 
 /* ---------- sidebar ---------- */
 .sidebar { width: 248px; overflow: hidden; display: flex; flex-direction: column; gap: 32px; padding: 12px 14px; height: 100%; color: var(--side-2);
-  background: linear-gradient(180deg, #021229 0%, #051429 100%); transition: opacity 0.2s; }
+  background: linear-gradient(180deg, #051429 0%, #021229 100%); /* LOCKED: matches Figma Sidebar (285:3665). Do not change. */ transition: opacity 0.2s; }
 .app.collapsed .sidebar { opacity: 0; pointer-events: none; }
 .brand { display: block; align-self: center; border-radius: 6px; }
 .brand img { display: block; }
